@@ -1,0 +1,23 @@
+ZAT_2023_limpieza.R
+--------------------------------------------------------------------
+Primera revisión de las ZAT de 2023 (agosto de 2026). Comprueba que
+todas las zonas que aparecen en la base de Clinton existan en el
+mapa oficial de ZAT.
+
+Qué hace:
+  1. Lee el shapefile de ZAT y se queda con las zonas de 2023
+     (anio_zat = 2023; 1.215 zonas).
+  2. Lee la base 2023 de Clinton
+     (Bases_2023/6.BD_viajes_hogar_trabajo_only_Bogota_O-D 1.xlsx,
+     hoja DB_depurate) y saca las ZAT del hogar (zat_hg).
+  3. Revisa cuántas de esas ZAT están en el mapa: están las 569 de
+     569, no falta ninguna.
+  4. Pasa el mapa a longitud y latitud (WGS84) y se queda solo con
+     las 569 ZAT de la base.
+
+Genera:
+  salidas/zat_bogota_2023_limpio.rds
+      Mapa de las 569 ZAT de 2023 que aparecen en la base.
+
+Ya cumplió su función: confirmó que las ZAT de 2023 cuadran con el
+mapa. Ningún otro script ni modelo usa el .rds

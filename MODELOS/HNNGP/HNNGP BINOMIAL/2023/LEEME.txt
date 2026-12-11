@@ -1,0 +1,89 @@
+HNNGP binario 2023 (transporte público vs. carro)
+Basado en el tutorial de Daniel (hnngp-tutorial). Misma especificación y priors.
+Coordenada: HOGAR. Vecinos: 10. 4 cadenas.
+
+CONTENIDO
+data/hnngp_binario_2023.csv      datos (8.942 viajes, versión B)
+stan/nngp_binary.stan            modelo de Daniel, sin cambios
+R/NNMatrix.R                     vecinos, de Daniel, sin cambios
+R/ess_rhats.R                    ESS y R-hat (toma solo las cadenas e iteraciones)
+scripts/fit_hnngp_bogota_2023.R  corre el modelo (es el que se usa)
+scripts/comparar_coordenadas.R   opcional: compara hogar y dirección del viaje
+
+-------------------------------------------------------------------------------
+INSTALACIÓN (una sola vez, en Windows)
+-------------------------------------------------------------------------------
+1. Instalar Rtools de la misma versión de R (R 4.5 -> Rtools45), con todo por defecto:
+   https://cran.r-project.org/bin/windows/Rtools/
+   Cerrar y volver a abrir RStudio. En la consola, Sys.which("make") debe mostrar
+   algo como "C:\\rtools45\\usr\\bin\\make.exe".
+
+2. En la consola de RStudio:
+   install.packages(c("spNNGP", "HDInterval", "sns", "asbio", "loo"))
+   install.packages(c("StanHeaders", "rstan"),
+                    repos = c("https://stan-dev.r-universe.dev", getOption("repos")))
+   Ojo: rstan desde ese repositorio. El rstan normal de CRAN no compilaba en Windows.
+
+3. Reiniciar R (Session -> Restart R) y probar:
+   library(rstan)
+   res <- stan_model(model_code = "parameters {real y;} model {y ~ normal(0,1);}")
+   Si termina sin "Error", quedó listo.
+
+4. Recomendado: Tools -> Global Options -> General -> desmarcar "Restore .RData into
+   workspace at startup" y en "Save workspace to .RData on exit" poner Never.
+
+-------------------------------------------------------------------------------
+PASO 1: PRUEBA CON 500 VIAJES + SENSIBILIDAD DE LA COORDENADA (1 a 1,5 horas)
+-------------------------------------------------------------------------------
+Igual que en 2019: corre el modelo con el HOGAR y con la DIRECCIÓN DEL VIAJE
+(destino - hogar), con la misma muestra, partición y priors, y arma una tabla.
+
+Antes: pausar OneDrive si la carpeta está ahí, y que el computador no se suspenda.
+
+Reiniciar R (Ctrl + Shift + F10) y en la consola:
+   library(rstan)
+   setwd("RUTA/A/hnngp-bogota-2023")      <- cambiar por la ruta en tu computador
+   tiempo <- system.time(source("scripts/comparar_coordenadas.R"))
+   tiempo
+
+Arriba debe salir:
+   Año: 2023 | Muestra: TRUE | Coordenada: hogar | Vecinos: 10 | Cadenas: 4 | Iteraciones: 3000
+La primera vez compila el modelo unos minutos sin mostrar nada. Es normal.
+El avance de las cadenas se ve en la pestaña Viewer (botón Refresh).
+El comienzo (las primeras ~100 iteraciones) es lo más lento; después acelera.
+Cuando termina el del hogar, arranca solo el de la dirección.
+
+Por cada modelo imprime: coeficientes (beta), VTT en COP/hora de 2023, precisión
+en prueba, divergencias y la tabla de ESS y R-hat. Al final, la tabla comparativa
+(queda en results/comparacion_coordenadas_2023.csv). Mandar todo eso y el
+"tiempo" para revisarlo ANTES de correr la base completa.
+
+Si se interrumpe a la mitad, volver a correr lo mismo: el modelo que ya esté
+guardado en results/ no se vuelve a correr.
+
+Referencia 2019 (500 viajes):
+                     hogar      dirección
+   VTT mediana       18.941     19.050 COP/h
+   Precisión prueba  74,3%      79,2%
+   Divergencias      0          294
+   R-hat máximo      1,005      1,011
+   Tiempo            44 min     33 min
+En 2019 se escogió el HOGAR: mismo VTT y convergencia limpia.
+Ojo: en 2023 el destino es exacto (en 2019 era el centroide de la ZAT), así que
+la dirección puede salir distinto.
+
+-------------------------------------------------------------------------------
+PASO 2: CORRIDA COMPLETA (solo después de revisar el paso 1)
+-------------------------------------------------------------------------------
+Reiniciar R y en la consola:
+   library(rstan)
+   setwd("RUTA/A/hnngp-bogota-2023")
+   ANIO <- 2023; USAR_MUESTRA <- FALSE; COORDENADA <- "hogar"; VECINOS <- 10
+   tiempo <- system.time(source("scripts/fit_hnngp_bogota_2023.R"))
+   tiempo
+
+Usa los 8.942 viajes y 6.000 iteraciones. Puede tardar alrededor de un día o más:
+el computador no se puede apagar ni suspender, y RStudio no se puede cerrar.
+
+Los resultados quedan en results/ (por ejemplo hnngp_2023_hogar_M10_muestra.rds).
+Reiniciar R entre una corrida y otra (las opciones quedan guardadas en la sesión).

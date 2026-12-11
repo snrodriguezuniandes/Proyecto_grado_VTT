@@ -1,0 +1,36 @@
+ZAT_2019_cruce_centroides.R
+--------------------------------------------------------------------
+Prepara la información de las ZAT de 2019 que usan el resto del
+proyecto. Hace dos cosas:
+  1. Cruza cada ZAT con el mapa de localidades para saber en qué
+     localidad queda. A las ZAT cuyo centroide cae fuera de Bogotá
+     les asigna la localidad más cercana, para que ninguna quede
+     vacía.
+  2. Calcula el centroide (punto central) de cada ZAT y lo pasa a
+     longitud y latitud (WGS84).
+
+Lee:
+  shapefiles/Zonas_ZAT.shp   (solo las zonas con anio_zat = 2019)
+  shapefiles/localidades/    (si no está, el script la descarga
+                              de Datos Abiertos Bogotá)
+
+Genera:
+  salidas/zat_centroides_2019_latlon.csv
+      Centroide de las 1.141 ZAT del mapa de 2019, haya viajes o no.
+      Columnas: id_zat, centroide_lon, centroide_lat.
+      Se usó como punto de destino en las consultas a la API de
+      Google Maps (carpeta API_2019). Lo usan también el kriging
+      (script 03) y el notebook de la base 2019.
+
+  salidas/zat_localidad_2019_completo.csv
+      Localidad de cada una de las 1.141 ZAT de 2019 (20
+      localidades). Columnas: id_zat, localidad (en mayúsculas y
+      sin tildes, p. ej. USAQUEN). Lo usan el kriging (script 03) y
+      el notebook de la base 2019 para asignar la localidad.
+
+Los dos archivos tienen las mismas 1.141 ZAT y se unen por id_zat.
+En "Archivos python" hay una copia idéntica de cada uno para subir
+a Colab.
+
+Ya cumplió su función: solo se vuelve a correr si cambia el
+shapefile de ZAT.

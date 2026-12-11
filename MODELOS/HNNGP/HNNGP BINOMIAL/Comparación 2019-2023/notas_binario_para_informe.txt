@@ -1,0 +1,145 @@
+NOTAS DEL HNNGP BINARIO (2019 Y 2023) - PARA EL INFORME
+Última actualización: 10 de noviembre de 2026
+
+Tablas en esta carpeta:
+  tabla_binario_2019_2023.csv  -> resultados principales (capítulo de resultados)
+  tabla_sensibilidad_coordenada_muestra500_2019_2023.csv  -> prueba hogar vs. dirección (anexo)
+
+
+1. QUÉ SE ESTIMÓ
+-----------------
+Modelo: HNNGP binario de Villarraga y Daziano (2025), con el código del tutorial de Daniel.
+Elección: transporte público (1) contra carro (0). Sin caminata ni bici.
+Datos: versión B (todos los tiempos de la API), sin pesos.
+  2019: 8.624 viajes (69% transporte público). 2023: 8.942 viajes (74%).
+Variables (las mismas del tutorial de Daniel): diferencia de tiempo (minutos) y de costo
+  (miles de COP) entre transporte público y carro, sin vehículo en el hogar, ingreso alto,
+  destino en zona central (GEO_GROUP1_D = 1) y hombre.
+Costo del carro: TOC del carro representativo por km (952 COP/km en 2019, 1.409 en 2023),
+  igual para todos. Tarifa: 2.400 en 2019 y 3.075 en 2023.
+Proceso gaussiano: kernel exponencial, nugget fijo en 1, prior de phi Gamma(3; 0,5) y prior
+  de "sin vehículo" con media 3,42 (los de Daniel, sin cambios).
+Estimación: Stan (NUTS), 4 cadenas de 6.000 iteraciones con 1.000 de calentamiento,
+  20.000 muestras. Partición 80/20 al azar para la precisión fuera de muestra.
+Cambios frente al código de Daniel (solo de uso, no del modelo):
+  - 10 vecinos en vez de 20 (sugerencia de Daniel, unas 3 veces más rápido).
+  - Coordenada: el hogar (ver punto 4). El tutorial usaba la dirección del viaje.
+  - No se guardan el calentamiento ni y_est (por memoria); la precisión se calcula con log_lik.
+Tiempo de corrida: 17,9 horas (2019) y 13,7 horas (2023).
+
+
+2. CONVERGENCIA (los dos años, limpia)
+--------------------------------------
+                      2019      2023
+R-hat máximo          1,003     1,004
+ESS mínimo            1.652     1.031
+Divergencias          0         0
+Cómo se sabe que converge: R-hat < 1,01 (criterio del paper, Vehtari et al. 2021), ESS
+mayor a 1.000 en todos los parámetros y cero transiciones divergentes.
+
+
+3. RESULTADOS PRINCIPALES
+-------------------------
+                                  2019                        2023
+VTT mediana (COP/h del año)       4.237                       8.099
+VTT HDI 95%                       -27 a 7.678                 2.432 a 14.132
+VTT en pesos de 2019              4.237                       6.107 (factor IPC 0,754)
+Tiempo (por minuto)               -0,0075 (-0,0149 a 0,0001)  -0,0087 (-0,0153 a -0,0022)
+Prob. tiempo < 0 (aprox.)         97,6%                       99,5%
+Costo (por mil COP)               -0,107 (-0,125 a -0,089)    -0,064 (-0,076 a -0,052)
+Sin vehículo                      1,95                        2,91
+Ingreso alto                      -0,46                       -0,62
+Zona central                      0,54                        -0,05 (no se distingue de 0)
+Hombre                            -0,70                       -1,05
+sigma2 (efecto espacial)          1,11 (0,72 a 1,72)          2,86 (1,82 a 4,45)
+phi                               9,8                         19,1
+Precisión en prueba               76,8%                       85,0%
+
+Para el VTT se reporta la mediana y el HDI 95%, no la media: en muestras pequeñas el
+coeficiente del costo puede quedar cerca de cero y el cociente se dispara.
+
+
+4. HALLAZGOS E INTERPRETACIÓN
+-----------------------------
+a) Los signos tienen sentido en los dos años: tiempo y costo negativos; sin vehículo, más
+   transporte público; más ingreso y hombres, menos transporte público.
+
+b) El coeficiente del tiempo es pequeño y casi igual en los dos años (-0,0075 y -0,0087).
+   En 2023 es claramente negativo; en 2019 su intervalo roza el cero, por eso el VTT de
+   2019 tiene un intervalo de -27 a 7.678.
+
+c) La diferencia de VTT entre años viene sobre todo del costo: en 2019 la gente es más
+   sensible al costo (-0,107 contra -0,064). Parte es inflación (los costos están en pesos de
+   cada año); en pesos de 2019 el de 2023 queda en unos -0,085, todavía menos sensible.
+   Por eso el VTT de 2023 es mayor incluso en pesos de 2019 (6.107 contra 4.237). Como el
+   intervalo de 2019 es ancho, la diferencia entre años no es concluyente.
+
+d) El VTT del HNNGP sale más bajo que el del logit (en la reunión del 5 nov. se habló de unos
+   10.000 COP/h con la versión B). Hipótesis para la discusión (validar con Daniel): el tiempo
+   de viaje depende mucho de dónde vive la persona (en la periferia los viajes en transporte
+   público son largos y mucha gente no tiene otra opción), y el proceso gaussiano puede estar
+   absorbiendo parte del efecto del tiempo como "efecto barrio".
+
+e) El efecto espacial es claramente distinto de cero y más fuerte en 2023 (sigma2 de 2,86
+   contra 1,11). Coincide con el probit SAE (rho de 0,30 en 2023 contra 0,16 en 2019).
+   Dos modelos distintos dicen lo mismo.
+
+f) En 2023 el efecto barrio es más local: phi de 19,1 contra 9,8. La correlación cae a la
+   mitad a unos 4 km en 2023 y a unos 8 km en 2019. En los dos casos los datos movieron phi
+   lejos del prior (centrado en 6), es decir, phi sí se estimó con los datos.
+
+g) La precisión fuera de muestra de 2023 (85%) es casi igual a la del paper de Daniel para
+   Nueva York (84,8% con el HGP con IIA).
+
+h) La zona central pesa en 2019 (+0,54) pero no en 2023.
+
+
+5. SENSIBILIDAD DE LA COORDENADA (prueba con 500 viajes, 3.000 iteraciones)
+---------------------------------------------------------------------------
+                     2019 hogar   2019 dirección   2023 hogar   2023 dirección
+VTT mediana          18.941       19.050           3.709        3.365
+Precisión prueba     74,3%        79,2%            82,2%        81,2%
+R-hat máximo         1,005        1,011            1,004        1,255
+ESS mínimo           1.140        376              1.351        17
+Divergencias         0            294              21           1.055
+Conclusión: con el hogar el modelo converge bien en los dos años; con la dirección del
+viaje no (en 2023 no convergió en absoluto). Predictivamente quedan casi empatadas.
+Razones para usar el hogar: converge, es la coordenada exacta en los dos años (en 2019 el
+destino es solo el centroide de la ZAT), cuadra con el kriging del EDA y Daniel dijo el
+20 de octubre "con orígenes está bien".
+Los VTT de las pruebas de 500 no se reportan como resultado: con tan pocos viajes el
+intervalo es enorme (en 2023, de -66.187 a 51.109).
+
+
+6. LIMITACIONES PARA MENCIONAR
+------------------------------
+- El tiempo de la API se consultó en momentos distintos para cada año.
+- La muestra de 2019 tiene más estrato e ingreso alto que la de 2023 (los modelos van sin pesos).
+- El prior de "sin vehículo" (3,42) viene del ejemplo de Nueva York.
+- Las distancias del proceso gaussiano están en grados de lat/lon (como en el tutorial).
+
+
+7. DEFINICIÓN DE LAS VARIABLES (confirmado con el notebook PrepararDatos_HNNGP.ipynb de Ale)
+-------------------------------------------------------------------------------------------
+- Ingreso alto (INCOM_R = 4): ingreso mensual del hogar de 4,2 salarios mínimos o más, usando
+  el límite inferior del rango de la encuesta y el salario mínimo de cada año (828.116 en 2019
+  y 1.160.000 en 2023). Es decir, desde unos 3,48 millones en 2019 y 4,87 millones en 2023.
+  Los demás códigos: 1 = menos de 1 SM, 2 = 1 a 3 SM, 3 = 3 a 4,2 SM, 9 = NS/NR.
+  Los NS/NR quedan dentro de "no ingreso alto".
+- Zona central (GEO_GROUP1_D = 1): el destino está en Chapinero, Santa Fe, Teusaquillo o
+  La Candelaria (localidades 2, 3, 13 y 17). Es el equivalente de "destino en Manhattan".
+  Decisión del equipo.
+- Sin vehículo (HHVEH_R = 0): el hogar no tiene ni carro ni moto (HHVEH_R = carros + motos,
+  con tope de 3).
+- Hombre: sexo = Hombre. Intersexual y vacíos quedan como "Other" (no hombre).
+- Coordenadas: origen = hogar. Destino = coordenada exacta en 2023 y centroide de la ZAT en 2019.
+- Tiempos: API (versión B), en segundos. Costo del carro: TOC representativo; tarifa plana.
+- Se excluyen los viajes sin tiempo de transporte público en la API (46 en 2023).
+- Ojo: en 2023 NO se aplicaron los filtros de menores de 15 años ni de distancia menor a 50 m
+  (en 2019 sí, descartes D2 y D6). Decidir si se igualan o se menciona como diferencia.
+
+
+8. PREGUNTAS PENDIENTES PARA DANIEL
+-----------------------------------
+- ¿El proceso gaussiano está absorbiendo parte del efecto del tiempo? ¿Cómo interpretar que
+  el VTT del HNNGP sea más bajo que el del logit y que en 2019 el intervalo roce el cero?

@@ -1,0 +1,19 @@
+# Bases de datos
+BASES/
+*.csv
+*.xlsx
+*.xls
+*.sav
+*.dta
+*.parquet
+
+# Resultados de modelos (se regeneran con los scripts)
+*.rds
+*.RData
+*.rda
+
+# R / Python
+.Rhistory
+.Rproj.user/
+__pycache__/
+.ipynb_checkpoints/

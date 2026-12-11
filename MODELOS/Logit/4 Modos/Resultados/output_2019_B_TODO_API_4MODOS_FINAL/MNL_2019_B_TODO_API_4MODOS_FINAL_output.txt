@@ -1,0 +1,375 @@
+Model run by usuario using Apollo 0.3.9 on R 4.6.0 for Windows.
+Please acknowledge the use of Apollo by citing Hess & Palma (2019)
+  DOI 10.1016/j.jocm.2019.100170
+  www.ApolloChoiceModelling.com
+
+Model name                                  : MNL_2019_B_TODO_API_4MODOS_FINAL
+Model description                           : MNL Bogota 2019 - Version B todo API - 4 modos - muestra completa
+Model run at                                : 2026-11-21 10:52:20.842779
+Estimation method                           : bgw
+Estimation diagnosis                        : Relative function convergence (favorable)
+Optimisation diagnosis                      : Maximum found
+     hessian properties                     : Negative definite
+     maximum eigenvalue                     : -9.576613
+     reciprocal of condition number         : 5.36303e-06
+Number of individuals                       : 11896
+Number of rows in database                  : 12114
+Number of modelled outcomes                 : 12114
+
+Number of cores used                        :  1 
+Model without mixing
+
+LL(start)                                   : -9378.18
+LL at equal shares, LL(0)                   : -9378.18
+LL at observed shares, LL(C)                : -9086.12
+LL(final)                                   : -8687.87
+Rho-squared vs equal shares                  :  0.0736 
+Adj.Rho-squared vs equal shares              :  0.0721 
+Rho-squared vs observed shares               :  0.0438 
+Adj.Rho-squared vs observed shares           :  0.0426 
+AIC                                         :  17403.74 
+BIC                                         :  17507.37 
+
+Estimated parameters                        : 14
+Time taken (hh:mm:ss)                       :  00:00:9.23 
+     pre-estimation                         :  00:00:4.32 
+     estimation                             :  00:00:0.6 
+     post-estimation                        :  00:00:4.31 
+Iterations                                  :  8  
+
+Unconstrained optimisation.
+
+Estimates:
+                  Estimate        s.e.   t.rat.(0)    Rob.s.e. Rob.t.rat.(0)
+asc_active        -0.77654    0.065602     -11.837    0.068361       -11.359
+asc_car            0.00000          NA          NA          NA            NA
+asc_motorc         0.17894    0.089921       1.990    0.091357         1.959
+asc_transit       -0.58892    0.057530     -10.237    0.057334       -10.272
+b_mujer_active    -0.13674    0.067668      -2.021    0.068610        -1.993
+b_mujer_t          0.49025    0.058444       8.388    0.059623         8.223
+b_mujer_m         -1.37144    0.109673     -12.505    0.112132       -12.231
+b_SES_bajo_a_o     0.44540    0.080657       5.522    0.081327         5.477
+b_SES_alto_a_o    -0.49292    0.110060      -4.479    0.112989        -4.363
+b_SES_bajo_t_o     0.38918    0.071716       5.427    0.072767         5.348
+b_SES_alto_t_o    -0.88755    0.097223      -9.129    0.100730        -8.811
+b_SES_bajo_m_o     0.26560    0.110235       2.409    0.113109         2.348
+b_SES_alto_m_o    -0.93449    0.321336      -2.908    0.319945        -2.921
+b_tt              -0.01401    0.001335     -10.495    0.001242       -11.278
+b_cost            -0.04882    0.005205      -9.379    0.005092        -9.588
+
+
+Overview of choices for MNL model component :
+                                  active     car  motorc  transit
+Times available                  8015.00 5722.00 2315.00 12114.00
+Times chosen                     2409.00 2675.00 1081.00  5949.00
+Percentage chosen overall          19.89   22.08    8.92    49.11
+Percentage chosen when available   30.06   46.75   46.70    49.11
+
+
+
+Classical covariance matrix:
+                   asc_active     asc_motorc    asc_transit b_mujer_active      b_mujer_t      b_mujer_m
+asc_active           0.004304       0.002507       0.002783      -0.001948      -0.001168      -0.001154
+asc_motorc           0.002507       0.008086       0.002026      -0.001107      -0.001111      -0.003682
+asc_transit          0.002783       0.002026       0.003310      -0.001132      -0.001633      -0.001220
+b_mujer_active      -0.001948      -0.001107      -0.001132       0.004579       0.002530       0.002509
+b_mujer_t           -0.001168      -0.001111      -0.001633       0.002530       0.003416       0.002623
+b_mujer_m           -0.001154      -0.003682      -0.001220       0.002509       0.002623       0.012028
+b_SES_bajo_a_o      -0.001332    -4.2777e-04    -5.4537e-04      6.556e-05      5.092e-05      2.748e-05
+b_SES_alto_a_o      -0.001936    -9.3028e-04      -0.001026     -8.554e-05     -3.656e-05     -3.400e-05
+b_SES_bajo_t_o    -4.3025e-04    -4.9802e-04    -9.7861e-04      9.953e-05     1.3698e-04     1.5204e-04
+b_SES_alto_t_o    -8.7596e-04    -7.9144e-04      -0.001251    -2.0867e-04    -2.6190e-04    -2.5567e-04
+b_SES_bajo_m_o    -5.4100e-04      -0.004846    -6.8162e-04     -3.547e-05     -2.584e-05    -3.0237e-04
+b_SES_alto_m_o    -9.8452e-04      -0.005793    -9.5973e-04      9.580e-05     1.3890e-04       0.001043
+b_tt               -1.143e-05      2.567e-05     -2.273e-05     -2.046e-06     -6.417e-07      2.864e-06
+b_cost             1.7196e-04     2.0294e-04     1.0970e-04     -1.124e-05     -1.071e-05     -4.576e-06
+               b_SES_bajo_a_o b_SES_alto_a_o b_SES_bajo_t_o b_SES_alto_t_o b_SES_bajo_m_o b_SES_alto_m_o
+asc_active          -0.001332      -0.001936    -4.3025e-04    -8.7596e-04    -5.4100e-04    -9.8452e-04
+asc_motorc        -4.2777e-04    -9.3028e-04    -4.9802e-04    -7.9144e-04      -0.004846      -0.005793
+asc_transit       -5.4537e-04      -0.001026    -9.7861e-04      -0.001251    -6.8162e-04    -9.5973e-04
+b_mujer_active      6.556e-05     -8.554e-05      9.953e-05    -2.0867e-04     -3.547e-05      9.580e-05
+b_mujer_t           5.092e-05     -3.656e-05     1.3698e-04    -2.6190e-04     -2.584e-05     1.3890e-04
+b_mujer_m           2.748e-05     -3.400e-05     1.5204e-04    -2.5567e-04    -3.0237e-04       0.001043
+b_SES_bajo_a_o       0.006506       0.001770       0.004275     8.7747e-04       0.004124     8.4293e-04
+b_SES_alto_a_o       0.001770       0.012113     8.5418e-04       0.003475     8.4861e-04       0.004353
+b_SES_bajo_t_o       0.004275     8.5418e-04       0.005143       0.001288       0.004061     8.3073e-04
+b_SES_alto_t_o     8.7747e-04       0.003475       0.001288       0.009452     8.3389e-04       0.003682
+b_SES_bajo_m_o       0.004124     8.4861e-04       0.004061     8.3389e-04       0.012152       0.005374
+b_SES_alto_m_o     8.4293e-04       0.004353     8.3073e-04       0.003682       0.005374       0.103257
+b_tt                1.090e-06      2.564e-06     -1.595e-06      4.717e-07      1.093e-05      1.166e-08
+b_cost              6.357e-05     -1.228e-05      5.750e-05     -6.295e-06      6.394e-05     -9.153e-06
+                         b_tt         b_cost
+asc_active         -1.143e-05     1.7196e-04
+asc_motorc          2.567e-05     2.0294e-04
+asc_transit        -2.273e-05     1.0970e-04
+b_mujer_active     -2.046e-06     -1.124e-05
+b_mujer_t          -6.417e-07     -1.071e-05
+b_mujer_m           2.864e-06     -4.576e-06
+b_SES_bajo_a_o      1.090e-06      6.357e-05
+b_SES_alto_a_o      2.564e-06     -1.228e-05
+b_SES_bajo_t_o     -1.595e-06      5.750e-05
+b_SES_alto_t_o      4.717e-07     -6.295e-06
+b_SES_bajo_m_o      1.093e-05      6.394e-05
+b_SES_alto_m_o      1.166e-08     -9.153e-06
+b_tt                1.782e-06      2.919e-06
+b_cost              2.919e-06      2.709e-05
+
+Robust covariance matrix:
+                   asc_active     asc_motorc    asc_transit b_mujer_active      b_mujer_t      b_mujer_m
+asc_active           0.004673       0.002615       0.002909      -0.001940      -0.001185      -0.001201
+asc_motorc           0.002615       0.008346       0.002080      -0.001086      -0.001142      -0.003686
+asc_transit          0.002909       0.002080       0.003287      -0.001156      -0.001697      -0.001291
+b_mujer_active      -0.001940      -0.001086      -0.001156       0.004707       0.002600       0.002589
+b_mujer_t           -0.001185      -0.001142      -0.001697       0.002600       0.003555       0.002691
+b_mujer_m           -0.001201      -0.003686      -0.001291       0.002589       0.002691       0.012574
+b_SES_bajo_a_o      -0.001288    -3.7654e-04    -5.3128e-04     -4.961e-05    -1.2957e-04    -2.0153e-04
+b_SES_alto_a_o      -0.001644    -7.3063e-04    -7.7755e-04    -2.4954e-04    -1.1958e-04    -1.3419e-04
+b_SES_bajo_t_o    -2.5405e-04    -3.7738e-04    -9.4752e-04     -6.038e-05     -1.801e-05     -4.573e-05
+b_SES_alto_t_o    -9.7718e-04    -8.5746e-04      -0.001285    -3.8718e-04    -5.7205e-04    -5.0490e-04
+b_SES_bajo_m_o    -3.3830e-04      -0.005059    -5.2768e-04    -1.9063e-04    -1.8656e-04    -6.9851e-04
+b_SES_alto_m_o    -8.6312e-04      -0.006101    -8.3719e-04    -1.8694e-04    -1.0853e-04     7.8517e-04
+b_tt               -1.358e-05      2.148e-05     -1.923e-05     -3.404e-07     -2.497e-07      4.577e-06
+b_cost             1.8454e-04     1.8822e-04     1.0827e-04     -4.790e-07     -4.685e-06      2.539e-06
+               b_SES_bajo_a_o b_SES_alto_a_o b_SES_bajo_t_o b_SES_alto_t_o b_SES_bajo_m_o b_SES_alto_m_o
+asc_active          -0.001288      -0.001644    -2.5405e-04    -9.7718e-04    -3.3830e-04    -8.6312e-04
+asc_motorc        -3.7654e-04    -7.3063e-04    -3.7738e-04    -8.5746e-04      -0.005059      -0.006101
+asc_transit       -5.3128e-04    -7.7755e-04    -9.4752e-04      -0.001285    -5.2768e-04    -8.3719e-04
+b_mujer_active     -4.961e-05    -2.4954e-04     -6.038e-05    -3.8718e-04    -1.9063e-04    -1.8694e-04
+b_mujer_t         -1.2957e-04    -1.1958e-04     -1.801e-05    -5.7205e-04    -1.8656e-04    -1.0853e-04
+b_mujer_m         -2.0153e-04    -1.3419e-04     -4.573e-05    -5.0490e-04    -6.9851e-04     7.8517e-04
+b_SES_bajo_a_o       0.006614       0.001920       0.004363     8.8786e-04       0.004330     8.6513e-04
+b_SES_alto_a_o       0.001920       0.012766     9.8431e-04       0.003708     9.2707e-04       0.005314
+b_SES_bajo_t_o       0.004363     9.8431e-04       0.005295       0.001331       0.004236     8.5622e-04
+b_SES_alto_t_o     8.8786e-04       0.003708       0.001331       0.010147     8.5000e-04       0.003423
+b_SES_bajo_m_o       0.004330     9.2707e-04       0.004236     8.5000e-04       0.012794       0.005743
+b_SES_alto_m_o     8.6513e-04       0.005314     8.5622e-04       0.003423       0.005743       0.102365
+b_tt                1.920e-06     -3.209e-07     -7.550e-07     -1.990e-07      8.621e-06     -2.304e-06
+b_cost              6.588e-05      1.633e-05      7.201e-05     -2.334e-05      7.568e-05     -9.002e-06
+                         b_tt         b_cost
+asc_active         -1.358e-05     1.8454e-04
+asc_motorc          2.148e-05     1.8822e-04
+asc_transit        -1.923e-05     1.0827e-04
+b_mujer_active     -3.404e-07     -4.790e-07
+b_mujer_t          -2.497e-07     -4.685e-06
+b_mujer_m           4.577e-06      2.539e-06
+b_SES_bajo_a_o      1.920e-06      6.588e-05
+b_SES_alto_a_o     -3.209e-07      1.633e-05
+b_SES_bajo_t_o     -7.550e-07      7.201e-05
+b_SES_alto_t_o     -1.990e-07     -2.334e-05
+b_SES_bajo_m_o      8.621e-06      7.568e-05
+b_SES_alto_m_o     -2.304e-06     -9.002e-06
+b_tt                1.543e-06      2.367e-06
+b_cost              2.367e-06      2.593e-05
+
+Classical correlation matrix:
+                   asc_active     asc_motorc    asc_transit b_mujer_active      b_mujer_t      b_mujer_m
+asc_active            1.00000        0.42505        0.73749      -0.438888      -0.304591      -0.160458
+asc_motorc            0.42505        1.00000        0.39157      -0.181942      -0.211399      -0.373327
+asc_transit           0.73749        0.39157        1.00000      -0.290727      -0.485711      -0.193416
+b_mujer_active       -0.43889       -0.18194       -0.29073       1.000000       0.639766       0.338073
+b_mujer_t            -0.30459       -0.21140       -0.48571       0.639766       1.000000       0.409247
+b_mujer_m            -0.16046       -0.37333       -0.19342       0.338073       0.409247       1.000000
+b_SES_bajo_a_o       -0.25170       -0.05898       -0.11753       0.012011       0.010802       0.003107
+b_SES_alto_a_o       -0.26819       -0.09400       -0.16199      -0.011485      -0.005684      -0.002817
+b_SES_bajo_t_o       -0.09145       -0.07723       -0.23719       0.020510       0.032681       0.019330
+b_SES_alto_t_o       -0.13734       -0.09053       -0.22366      -0.031719      -0.046092      -0.023978
+b_SES_bajo_m_o       -0.07481       -0.48885       -0.10748      -0.004755      -0.004010      -0.025011
+b_SES_alto_m_o       -0.04670       -0.20050       -0.05192       0.004406       0.007396       0.029596
+b_tt                 -0.13049        0.21388       -0.29606      -0.022656      -0.008226       0.019561
+b_cost                0.50357        0.43358        0.36633      -0.031899      -0.035218      -0.008017
+               b_SES_bajo_a_o b_SES_alto_a_o b_SES_bajo_t_o b_SES_alto_t_o b_SES_bajo_m_o b_SES_alto_m_o
+asc_active          -0.251703      -0.268188       -0.09145      -0.137340      -0.074810      -0.046703
+asc_motorc          -0.058981      -0.093999       -0.07723      -0.090530      -0.488848      -0.200496
+asc_transit         -0.117531      -0.161993       -0.23719      -0.223659      -0.107481      -0.051916
+b_mujer_active       0.012011      -0.011485        0.02051      -0.031719      -0.004755       0.004406
+b_mujer_t            0.010802      -0.005684        0.03268      -0.046092      -0.004010       0.007396
+b_mujer_m            0.003107      -0.002817        0.01933      -0.023978      -0.025011       0.029596
+b_SES_bajo_a_o       1.000000       0.199370        0.73911       0.111898       0.463780       0.032523
+b_SES_alto_a_o       0.199370       1.000000        0.10822       0.324725       0.069946       0.123083
+b_SES_bajo_t_o       0.739113       0.108219        1.00000       0.184693       0.513691       0.036048
+b_SES_alto_t_o       0.111898       0.324725        0.18469       1.000000       0.077808       0.117865
+b_SES_bajo_m_o       0.463780       0.069946        0.51369       0.077808       1.000000       0.151704
+b_SES_alto_m_o       0.032523       0.123083        0.03605       0.117865       0.151704       1.000000
+b_tt                 0.010122       0.017454       -0.01666       0.003635       0.074298      2.719e-05
+b_cost               0.151426      -0.021439        0.15402      -0.012439       0.111442      -0.005472
+                         b_tt         b_cost
+asc_active          -0.130487       0.503574
+asc_motorc           0.213876       0.433584
+asc_transit         -0.296063       0.366331
+b_mujer_active      -0.022656      -0.031899
+b_mujer_t           -0.008226      -0.035218
+b_mujer_m            0.019561      -0.008017
+b_SES_bajo_a_o       0.010122       0.151426
+b_SES_alto_a_o       0.017454      -0.021439
+b_SES_bajo_t_o      -0.016664       0.154024
+b_SES_alto_t_o       0.003635      -0.012439
+b_SES_bajo_m_o       0.074298       0.111442
+b_SES_alto_m_o      2.719e-05      -0.005472
+b_tt                 1.000000       0.420133
+b_cost               0.420133       1.000000
+
+Robust correlation matrix:
+                   asc_active     asc_motorc    asc_transit b_mujer_active      b_mujer_t      b_mujer_m
+asc_active            1.00000        0.41866        0.74227      -0.413716      -0.290651      -0.156719
+asc_motorc            0.41866        1.00000        0.39704      -0.173331      -0.209707      -0.359785
+asc_transit           0.74227        0.39704        1.00000      -0.293963      -0.496303      -0.200812
+b_mujer_active       -0.41372       -0.17333       -0.29396       1.000000       0.635522       0.336475
+b_mujer_t            -0.29065       -0.20971       -0.49630       0.635522       1.000000       0.402518
+b_mujer_m            -0.15672       -0.35978       -0.20081       0.336475       0.402518       1.000000
+b_SES_bajo_a_o       -0.23173       -0.05068       -0.11394      -0.008891      -0.026722      -0.022099
+b_SES_alto_a_o       -0.21278       -0.07078       -0.12003      -0.032190      -0.017750      -0.010592
+b_SES_bajo_t_o       -0.05107       -0.05677       -0.22711      -0.012094      -0.004150      -0.005605
+b_SES_alto_t_o       -0.14191       -0.09318       -0.22255      -0.056022      -0.095248      -0.044701
+b_SES_bajo_m_o       -0.04375       -0.48962       -0.08137      -0.024565      -0.027663      -0.055074
+b_SES_alto_m_o       -0.03946       -0.20873       -0.04564      -0.008516      -0.005690       0.021886
+b_tt                 -0.15996        0.18930       -0.27009      -0.003994      -0.003371       0.032864
+b_cost                0.53013        0.40461        0.37085      -0.001371      -0.015431       0.004447
+               b_SES_bajo_a_o b_SES_alto_a_o b_SES_bajo_t_o b_SES_alto_t_o b_SES_bajo_m_o b_SES_alto_m_o
+asc_active          -0.231728      -0.212783      -0.051071      -0.141906       -0.04375      -0.039463
+asc_motorc          -0.050680      -0.070782      -0.056769      -0.093178       -0.48962      -0.208732
+asc_transit         -0.113940      -0.120027      -0.227113      -0.222546       -0.08137      -0.045639
+b_mujer_active      -0.008891      -0.032190      -0.012094      -0.056022       -0.02457      -0.008516
+b_mujer_t           -0.026722      -0.017750      -0.004150      -0.095248       -0.02766      -0.005690
+b_mujer_m           -0.022099      -0.010592      -0.005605      -0.044701       -0.05507       0.021886
+b_SES_bajo_a_o       1.000000       0.208904       0.737207       0.108380        0.47071       0.033248
+b_SES_alto_a_o       0.208904       1.000000       0.119719       0.325769        0.07254       0.146995
+b_SES_bajo_t_o       0.737207       0.119719       1.000000       0.181565        0.51468       0.036777
+b_SES_alto_t_o       0.108380       0.325769       0.181565       1.000000        0.07460       0.106205
+b_SES_bajo_m_o       0.470707       0.072541       0.514679       0.074604        1.00000       0.158703
+b_SES_alto_m_o       0.033248       0.146995       0.036777       0.106205        0.15870       1.000000
+b_tt                 0.019006      -0.002287      -0.008353      -0.001590        0.06136      -0.005797
+b_cost               0.159078       0.028381       0.194354      -0.045508        0.13140      -0.005525
+                         b_tt         b_cost
+asc_active          -0.159965       0.530134
+asc_motorc           0.189298       0.404610
+asc_transit         -0.270088       0.370847
+b_mujer_active      -0.003994      -0.001371
+b_mujer_t           -0.003371      -0.015431
+b_mujer_m            0.032864       0.004447
+b_SES_bajo_a_o       0.019006       0.159078
+b_SES_alto_a_o      -0.002287       0.028381
+b_SES_bajo_t_o      -0.008353       0.194354
+b_SES_alto_t_o      -0.001590      -0.045508
+b_SES_bajo_m_o       0.061359       0.131396
+b_SES_alto_m_o      -0.005797      -0.005525
+b_tt                 1.000000       0.374249
+b_cost               0.374249       1.000000
+
+ 20 most extreme outliers in terms of lowest average per choice prediction:
+       ID Avg prob per choice
+  33119_1          0.09795572
+  18552_3          0.09831894
+ P07789_3          0.09862293
+   4337_2          0.09926684
+ P07875_3          0.10300261
+  11210_3          0.10380895
+ P08710_3          0.10573068
+  34004_3          0.10579520
+  30837_2          0.10910082
+  10079_1          0.11131116
+   4656_1          0.11343521
+    969_6          0.11538393
+  34069_3          0.11796674
+  12335_1          0.11960226
+ P02062_2          0.12009520
+  18077_2          0.12010500
+  11352_4          0.12088495
+  16674_1          0.12196627
+   3878_2          0.12215434
+   7212_1          0.12217401
+
+Settings and functions used in model definition:
+
+apollo_control
+--------------
+                       Value                                                              
+modelName              "MNL_2019_B_TODO_API_4MODOS_FINAL"                                 
+modelDescr             "MNL Bogota 2019 - Version B todo API - 4 modos - muestra completa"
+indivID                "key_pers"                                                         
+panelData              "TRUE"                                                             
+outputDirectory        "output_2019_B_TODO_API_4MODOS_FINAL/"                             
+nCores                 "1"                                                                
+debug                  "FALSE"                                                            
+workInLogs             "FALSE"                                                            
+seed                   "13"                                                               
+mixing                 "FALSE"                                                            
+HB                     "FALSE"                                                            
+noValidation           "FALSE"                                                            
+noDiagnostics          "FALSE"                                                            
+calculateLLC           "TRUE"                                                             
+analyticHessian        "FALSE"                                                            
+dropLoopExpansion      "FALSE"                                                            
+dropRedefCheck         "FALSE"                                                            
+memorySaver            "FALSE"                                                            
+analyticGrad           "TRUE"                                                             
+analyticGrad_manualSet "FALSE"                                                            
+overridePanel          "FALSE"                                                            
+preventOverridePanel   "FALSE"                                                            
+noModification         "FALSE"                                                            
+
+Hessian routines attempted
+--------------------------
+numerical jacobian of LL analytical gradient
+
+
+apollo_probabilities
+----------------------
+function(apollo_beta, apollo_inputs, functionality = "estimate") {
+
+  apollo_attach(apollo_beta, apollo_inputs)
+  on.exit(apollo_detach(apollo_beta, apollo_inputs))
+
+  P <- list()
+  V <- list()
+
+  V[["active"]] <-
+    asc_active +
+    b_tt * t_active_min +
+    b_SES_bajo_a_o * estrato_bajo_o +
+    b_SES_alto_a_o * estrato_alto_o +
+    b_mujer_active * mujer
+
+  V[["car"]] <-
+    asc_car +
+    b_tt * t_auto_API_min +
+    b_cost * cost_car_kcop
+
+  V[["motorc"]] <-
+    asc_motorc +
+    b_tt * t_moto_min +
+    b_cost * cost_motorc_kcop +
+    b_SES_bajo_m_o * estrato_bajo_o +
+    b_SES_alto_m_o * estrato_alto_o +
+    b_mujer_m * mujer
+
+  V[["transit"]] <-
+    asc_transit +
+    b_tt * t_transit_min +
+    b_cost * cost_transit_kcop +
+    b_SES_bajo_t_o * estrato_bajo_o +
+    b_SES_alto_t_o * estrato_alto_o +
+    b_mujer_t * mujer
+
+  mnl_settings <- list(
+    alternatives = c(
+      active  = "Activo",
+      car     = "Auto",
+      motorc  = "Moto",
+      transit = "Transporte publico"
+    ),
+    avail = list(
+      active  = avail_active,
+      car     = avail_drive,
+      motorc  = avail_moto,
+      transit = avail_transit
+    ),
+    choiceVar = modo_4,
+    utilities = V
+  )
+
+  P[["model"]] <- apollo_mnl(mnl_settings, functionality)
+  P <- apollo_panelProd(P, apollo_inputs, functionality)
+  P <- apollo_prepareProb(P, apollo_inputs, functionality)
+
+  return(P)
+}
